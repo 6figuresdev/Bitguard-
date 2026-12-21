@@ -1,3 +1,5 @@
+![Bitguard](brand/bitguard-lockup.png)
+
 # Bitguard
 
 A safety layer for Bitcoin-backed loans on Stellar: a dual-oracle price guard (Reflector + Pyth) with a circuit breaker, so lending fails safe when price feeds disagree or go stale. Contract: `OracleGuard` (Soroban).
