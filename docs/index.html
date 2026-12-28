@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bitguard: Bitcoin-backed loans that fail safe</title>
+<meta name="claude:search" content="Landing page for Bitguard, an open-source dual-oracle price guard and circuit breaker for Bitcoin-collateral lending on Stellar. It compares Reflector and Pyth prices and pauses borrowing when feeds disagree or go stale, while repayment stays open. Dark theme with an orange and teal shield logo.">
+<style>
+:root{--bg:#f6f8fa;--card:#fff;--fg:#1f2328;--mut:#59636e;--line:#d1d9e0;--ok:#1a7f37;--warn:#9a6700;--bad:#cf222e;--acc:#f7931a;--teal:#0f9d8a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0d1117;--card:#161b22;--fg:#e6edf3;--mut:#8d96a0;--line:#30363d;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--teal:#2dd4bf}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0d1117;--card:#161b22;--fg:#e6edf3;--mut:#8d96a0;--line:#30363d;--ok:#3fb950;--warn:#d29922;--bad:#f85149;--teal:#2dd4bf}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.w{max-width:960px;margin:0 auto;padding:0 18px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:19px;color:var(--fg);text-decoration:none}
+.links{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.links a{color:var(--mut);text-decoration:none;font-size:14px}.links a:hover{color:var(--fg)}
+button.t{background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer}
+.hero{padding:56px 0 36px;text-align:center}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.1;margin:0 0 16px;letter-spacing:-.02em}
+h1 em{font-style:normal;background:linear-gradient(90deg,var(--acc),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{max-width:620px;margin:0 auto 26px;color:var(--mut);font-size:18px}
+.btn{display:inline-block;padding:11px 20px;border-radius:8px;text-decoration:none;font-weight:600;margin:4px 6px;border:1px solid var(--line);color:var(--fg);background:var(--card)}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#111}
+.btn.sm{padding:6px 14px;margin:0;font-size:14px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:36px 0 8px}
+.node{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 18px;min-width:130px;text-align:center}
+.node small{display:block;color:var(--mut);font-size:12px}
+.node.g{border-color:var(--teal)}
+.arr{color:var(--mut);font-size:22px}
+section{padding:36px 0}
+h2{font-size:26px;margin:0 0 6px}
+.sub{color:var(--mut);margin:0 0 20px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.card h3{margin:0 0 6px;font-size:17px}.card p{margin:0;color:var(--mut);font-size:15px}
+.st h3{display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%}
+.note{font-size:14px;color:var(--mut);margin-top:16px}
+ul.s{padding-left:18px;margin:6px 0;color:var(--mut)}ul.s li{margin:4px 0}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:22px 0;color:var(--mut);font-size:14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+footer a{color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="w">
+<nav>
+  <a class="brand" href="#top">
+    <svg width="30" height="30" viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="lr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7931a"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient><linearGradient id="lg" gradientUnits="userSpaceOnUse" x1="0" y1="110" x2="0" y2="400"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#f7931a"/></linearGradient></defs><path d="M256 40 L440 104 V252 C440 360 360 438 256 478 C152 438 72 360 72 252 V104 Z" fill="#0d1117" stroke="url(#lr)" stroke-width="16" stroke-linejoin="round"/><g fill="none" stroke="url(#lg)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"><path d="M209 146 V366"/><path d="M209 159 H282 A47 47 0 0 1 282 253 H209"/><path d="M209 253 H294 A56.5 56.5 0 0 1 294 366 H209"/></g><g stroke="url(#lg)" stroke-width="14" stroke-linecap="round"><path d="M240 114 V138"/><path d="M280 114 V138"/><path d="M240 374 V398"/><path d="M280 374 V398"/></g></svg>
+    Bitguard
+  </a>
+  <div class="links"><a href="#how">How it works</a><a href="#states">States</a><a href="#status">Status</a><a href="https://github.com/6figuresdev/Bitguard-">GitHub</a><button class="t" id="theme" aria-label="Toggle light or dark theme"></button><a class="btn p sm" href="app/">Launch app</a></div>
+</nav>
+
+<header class="hero" id="top">
+  <h1>Bitcoin-backed loans that <em>fail safe</em>.</h1>
+  <p class="lead">Bitguard compares two independent price feeds on Stellar. When they disagree or go quiet, borrowing pauses. Repayment never does.</p>
+  <a class="btn p" href="app/">Launch app →</a><a class="btn" href="https://github.com/6figuresdev/Bitguard-">View on GitHub</a>
+  <div class="flow" aria-label="Architecture">
+    <div class="node">Reflector<small>price feed</small></div><span class="arr">+</span>
+    <div class="node">Pyth Pro<small>price feed</small></div><span class="arr">→</span>
+    <div class="node g"><b>Bitguard</b><small>circuit breaker</small></div><span class="arr">→</span>
+    <div class="node">Lending<small>borrow gated</small></div>
+  </div>
+</header>
+
+<section id="why">
+  <h2>One price feed is one point of failure</h2>
+  <p class="sub">Lending protocols are only as safe as the price they trust.</p>
+  <div class="cols">
+    <div class="card"><h3>Manipulated prices</h3><p>A manipulated collateral price drained about $10M from a Blend pool earlier this year. Writz’s own notes say its lending currently reads a single feed.</p></div>
+    <div class="card"><h3>Silent staleness</h3><p>A feed that stops updating looks fine until the market moves. Bitguard checks the age of every price, not just its value.</p></div>
+    <div class="card"><h3>Honest scope</h3><p>Bitguard guards against oracle failure, staleness and divergence. It doesn’t claim BTC will be attacked the same way.</p></div>
+  </div>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <p class="sub">A Soroban contract any lending protocol can call.</p>
+  <div class="cols">
+    <div class="card"><h3>1. Read two feeds</h3><p>Reflector is read on-chain. Pyth Pro updates are verified before they’re stored, and older signed prices can’t be replayed.</p></div>
+    <div class="card"><h3>2. Measure the spread</h3><p>Both prices are normalized to 14 decimals, then compared against warn and trip thresholds, with a freshness check on each feed.</p></div>
+    <div class="card"><h3>3. Gate borrowing</h3><p>Anything but Normal pauses new borrows and collateral withdrawals. <code>can_repay()</code> always returns true, so users can always deleverage.</p></div>
+  </div>
+</section>
+
+<section id="states">
+  <h2>Three states, no flapping</h2>
+  <p class="sub">Escalation is immediate. Recovery needs both feeds to agree for a cooldown.</p>
+  <div class="cols st">
+    <div class="card"><h3><span class="dot" style="background:var(--ok)"></span>Normal</h3><p>Feeds agree and are fresh. Price is the mean of both. Borrowing is open.</p></div>
+    <div class="card"><h3><span class="dot" style="background:var(--warn)"></span>Degraded</h3><p>Spread in the warn band, or one feed stale. The lower price is used. Borrowing is paused.</p></div>
+    <div class="card"><h3><span class="dot" style="background:var(--bad)"></span>Tripped</h3><p>Spread past the trip line, or no fresh feeds. The last good price is returned. Borrowing is paused.</p></div>
+  </div>
+  <p class="note">Default thresholds are placeholders: 1% warn, 3% trip, 0.5% recover, 5 minute staleness, 10 minute cooldown.</p>
+</section>
+
+<section id="status">
+  <h2>Where it stands</h2>
+  <p class="sub">Built for Stellar Hacks: Full Orbit. Open source under MIT.</p>
+  <div class="cols">
+    <div class="card"><h3>Done</h3><ul class="s"><li>OracleGuard contract</li><li>16 passing unit tests</li><li>Interactive simulator</li></ul></div>
+    <div class="card"><h3>Next</h3><ul class="s"><li>Testnet deployment</li><li>Borrower-side deleverage keeper</li><li>Writz integration proposal</li></ul></div>
+    <div class="card"><h3>Not yet verified</h3><ul class="s"><li>Pyth Pro verifier path</li><li>Live Reflector decimals and timestamps</li></ul></div>
+  </div>
+</section>
+
+<footer><span>Bitguard · MIT License · Stellar Hacks: Full Orbit</span><a href="https://github.com/6figuresdev/Bitguard-">github.com/6figuresdev/Bitguard-</a></footer>
+</div>
+<script>
+let th='dark';try{th=localStorage.getItem('bg_theme')||th}catch(e){}
+function ap(t){document.documentElement.setAttribute('data-theme',t);document.getElementById('theme').textContent=t==='dark'?'☀️ Light mode':'🌙 Dark mode'}
+document.getElementById('theme').onclick=()=>{th=th==='dark'?'light':'dark';ap(th);try{localStorage.setItem('bg_theme',th)}catch(e){}};
+ap(th);
+</script>
+</body>
+</html>
